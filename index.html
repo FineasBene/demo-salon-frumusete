@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Lumière Cluj — Salon de Frumusețe & SPA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap');
+
+    /* ========================
+       RESET & BASE
+    ======================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --bg: #1a0a1a;
+      --bg2: #22102e;
+      --bg3: #2d1540;
+      --gold: #d4af37;
+      --gold-light: #e8c85a;
+      --gold-dim: #a88a20;
+      --lavender: #f8e8f8;
+      --lavender2: #e8d4e8;
+      --text: #f0e8f5;
+      --text-muted: #c4b8cc;
+      --white: #ffffff;
+      --pink: #e8a0c0;
+      --accent: #c970a0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Josefin Sans', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1a0a1a;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 15px 38px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #1a0a1a;
+    }
+
+    .gold-line {
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 24px;
+    }
+
+    /* ========================
+       DEMO BANNER
+    ======================== */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       NAVIGATION
+    ======================== */
+    #navbar {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      padding: 22px 0;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(26, 10, 26, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 26px;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span {
+      color: var(--white);
+      font-style: normal;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      display: block;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lavender2);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a0a1a;
+      background: var(--gold);
+      padding: 10px 22px;
+      border-radius: 2px;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: transform 0.3s;
+    }
+
+    /* ========================
+       HERO
+    ======================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 30% 50%, #3d1060 0%, var(--bg) 65%),
+                  radial-gradient(ellipse at 80% 20%, #2a0845 0%, transparent 50%);
+    }
+
+    /* Floating particles */
+    .particles-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    .particle:nth-child(1)  { width:4px;  height:4px;  left:10%;  animation-duration:8s;  animation-delay:0s;   opacity:0.4; }
+    .particle:nth-child(2)  { width:2px;  height:2px;  left:20%;  animation-duration:11s; animation-delay:2s;   opacity:0.3; }
+    .particle:nth-child(3)  { width:6px;  height:6px;  left:30%;  animation-duration:9s;  animation-delay:1s;   opacity:0.25; background: var(--pink); }
+    .particle:nth-child(4)  { width:3px;  height:3px;  left:45%;  animation-duration:13s; animation-delay:4s;   opacity:0.35; }
+    .particle:nth-child(5)  { width:5px;  height:5px;  left:60%;  animation-duration:7s;  animation-delay:0.5s; opacity:0.3; background: var(--lavender); }
+    .particle:nth-child(6)  { width:2px;  height:2px;  left:72%;  animation-duration:10s; animation-delay:3s;   opacity:0.4; }
+    .particle:nth-child(7)  { width:4px;  height:4px;  left:82%;  animation-duration:12s; animation-delay:1.5s; opacity:0.3; background: var(--pink); }
+    .particle:nth-child(8)  { width:3px;  height:3px;  left:90%;  animation-duration:8s;  animation-delay:5s;   opacity:0.35; }
+    .particle:nth-child(9)  { width:5px;  height:5px;  left:5%;   animation-duration:14s; animation-delay:2.5s; opacity:0.2; background: var(--lavender); }
+    .particle:nth-child(10) { width:2px;  height:2px;  left:55%;  animation-duration:9s;  animation-delay:6s;   opacity:0.45; }
+    .particle:nth-child(11) { width:4px;  height:4px;  left:37%;  animation-duration:11s; animation-delay:3.5s; opacity:0.3; }
+    .particle:nth-child(12) { width:3px;  height:3px;  left:68%;  animation-duration:10s; animation-delay:7s;   opacity:0.25; background: var(--pink); }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+    }
+
+    /* Decorative circle */
+    .hero-circle {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 620px;
+      height: 620px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      animation: rotateSlow 30s linear infinite;
+    }
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.08);
+    }
+    .hero-circle::after {
+      content: '';
+      position: absolute;
+      inset: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180, 60, 140, 0.18) 0%, transparent 70%);
+    }
+    @keyframes rotateSlow {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '✦';
+      font-size: 10px;
+    }
+    .hero-h1 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: clamp(40px, 6vw, 76px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 10px;
+      animation: fadeSlideDown 0.8s 0.15s ease both;
+    }
+    .hero-h1 em {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(36px, 5vw, 68px);
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 38px;
+      animation: fadeSlideDown 0.8s 0.3s ease both;
+      max-width: 520px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      animation: fadeSlideDown 0.8s 0.45s ease both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 58px;
+      animation: fadeSlideDown 0.8s 0.6s ease both;
+    }
+    .hero-stat-num {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+    .hero-stat-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(212, 175, 55, 0.2);
+      align-self: center;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========================
+       DESPRE NOI
+    ======================== */
+    #despre {
+      padding: 110px 0;
+      position: relative;
+    }
+    #despre::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,175,55,0.25), transparent);
+    }
+    .despre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .despre-visual {
+      position: relative;
+      height: 500px;
+    }
+    .despre-photo-main {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 75%;
+      height: 80%;
+      background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f43f5e 100%);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+    }
+    .despre-photo-second {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 55%;
+      height: 52%;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border-radius: 4px;
+      border: 4px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+    }
+    .despre-badge-years {
+      position: absolute;
+      bottom: 55%;
+      right: 28%;
+      background: var(--gold);
+      color: #1a0a1a;
+      padding: 18px 22px;
+      border-radius: 4px;
+      text-align: center;
+      z-index: 3;
+    }
+    .despre-badge-years strong {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+    .despre-badge-years span {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .despre-text p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .despre-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .despre-value {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: 4px;
+      padding: 18px;
+    }
+    .despre-value-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .despre-value-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .despre-value-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ========================
+       SERVICII
+    ======================== */
+    #servicii {
+      padding: 110px 0;
+      background: var(--bg2);
+      position: relative;
+    }
+    .servicii-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .servicii-header .section-subtitle {
+      margin: 0 auto;
+    }
+    .servicii-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .serviciu-card {
+      background: var(--bg3);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 6px;
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+      cursor: default;
+    }
+    .serviciu-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(212,175,55,0.12) 0%,
+        transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    /* Shimmer effect */
+    .serviciu-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(212, 175, 55, 0.08) 50%,
+        transparent 60%
+      );
+      transform: skewX(-20deg);
+      animation: shimmer 4s infinite;
+    }
+    @keyframes shimmer {
+      0%   { left: -75%; }
+      100% { left: 150%; }
+    }
+    .serviciu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,175,55,0.25);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .serviciu-card:hover::before { opacity: 1; }
+    .serviciu-icon {
+      font-size: 32px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .serviciu-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .serviciu-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+    .serviciu-price {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .serviciu-price span {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+    .serviciu-duration {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .serviciu-tag {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ========================
+       ECHIPA
+    ======================== */
+    #echipa {
+      padding: 110px 0;
+    }
+    .echipa-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .echipa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .echipa-card {
+      text-align: center;
+      position: relative;
+    }
+    .echipa-avatar-wrap {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 28px;
+    }
+    .echipa-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.4s;
+    }
+    .echipa-card:nth-child(2) .echipa-avatar {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .echipa-card:nth-child(3) .echipa-avatar {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 50%, #a855f7 100%);
+    }
+    /* Animated border ring */
+    .echipa-avatar-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--gold) 0deg,
+        transparent 60deg,
+        var(--pink) 120deg,
+        transparent 180deg,
+        var(--gold) 360deg
+      );
+      animation: spinBorder 4s linear infinite;
+      z-index: 1;
+    }
+    .echipa-avatar-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      background: var(--bg);
+      z-index: 1;
+    }
+    .echipa-card:nth-child(2) .echipa-avatar-wrap::before {
+      background: conic-gradient(
+        var(--pink) 0deg, transparent 60deg,
+        var(--gold) 120deg, transparent 180deg,
+        var(--pink) 360deg
+      );
+      animation-direction: reverse;
+    }
+    @keyframes spinBorder {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .echipa-card:hover .echipa-avatar { transform: scale(1.05); }
+    .echipa-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .echipa-role {
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+    }
+    .echipa-bio {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 280px;
+      margin: 0 auto 18px;
+    }
+    .echipa-skills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .echipa-skill {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      color: var(--text-muted);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-family: 'Josefin Sans', sans-serif;
+    }
+
+    /* ========================
+       GALERIE
+    ======================== */
+    #galerie {
+      padding: 110px 0;
+      background: var(--bg2);
+    }
+    .galerie-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 12px;
+    }
+    .galerie-item {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s;
+    }
+    .galerie-item:first-child {
+      grid-row: span 2;
+    }
+    .galerie-item:hover { transform: scale(0.98); }
+    .galerie-item:hover .galerie-overlay { opacity: 1; }
+    .galerie-photo {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+    .galerie-item:nth-child(1) .galerie-photo { background: linear-gradient(160deg, #667eea 0%, #764ba2 100%); }
+    .galerie-item:nth-child(2) .galerie-photo { background: linear-gradient(160deg, #f093fb 0%, #f5576c 100%); }
+    .galerie-item:nth-child(3) .galerie-photo { background: linear-gradient(160deg, #4facfe 0%, #00f2fe 100%); }
+    .galerie-item:nth-child(4) .galerie-photo { background: linear-gradient(160deg, #fa709a 0%, #fee140 100%); }
+    .galerie-item:nth-child(5) .galerie-photo { background: linear-gradient(160deg, #a18cd1 0%, #fbc2eb 100%); }
+    .galerie-item:nth-child(6) .galerie-photo { background: linear-gradient(160deg, #43e97b 0%, #38f9d7 100%); }
+    .galerie-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      background: rgba(0,0,0,0.3);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+    .galerie-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 10, 26, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .galerie-overlay-icon {
+      font-size: 36px;
+      color: var(--gold);
+    }
+
+    /* ========================
+       PROGRAMARE
+    ======================== */
+    #programare {
+      padding: 110px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #programare::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(180, 60, 140, 0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .programare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .programare-info h2 { margin-bottom: 20px; }
+    .programare-info p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .program-list {
+      list-style: none;
+    }
+    .program-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+      font-size: 14px;
+    }
+    .program-list li:last-child { border-bottom: none; }
+    .program-day {
+      color: var(--text-muted);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .program-hours { color: var(--gold); }
+    .programare-form {
+      background: var(--bg2);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: 8px;
+      padding: 40px;
+    }
+    .form-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: 'Raleway', sans-serif;
+      font-size: 14px;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: var(--bg2); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #1a0a1a;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 15px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.2s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ========================
+       RECENZII
+    ======================== */
+    #recenzii {
+      padding: 110px 0;
+      background: var(--bg2);
+    }
+    .recenzii-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .recenzii-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .recenzie-card {
+      background: var(--bg3);
+      border: 1px solid rgba(212, 175, 55, 0.08);
+      border-radius: 6px;
+      padding: 32px;
+      position: relative;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .recenzie-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.2);
+    }
+    .recenzie-stars {
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+    .recenzie-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .recenzie-quote {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 60px;
+      line-height: 1;
+      color: rgba(212, 175, 55, 0.08);
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+    .recenzie-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .recenzie-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .recenzie-card:nth-child(1) .recenzie-avatar { background: linear-gradient(135deg, #a855f7, #ec4899); }
+    .recenzie-card:nth-child(2) .recenzie-avatar { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .recenzie-card:nth-child(3) .recenzie-avatar { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .recenzie-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .recenzie-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ========================
+       CONTACT
+    ======================== */
+    #contact {
+      padding: 110px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 20px; }
+    .contact-info p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .contact-item-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .contact-item-value {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .social-link:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold);
+    }
+    .contact-map {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    /* ========================
+       FOOTER
+    ======================== */
+    #footer {
+      background: #0f0610;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 60px 0 32px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 24px;
+    }
+    .footer-legal a {
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .footer-legal a:hover { opacity: 1; }
+
+    /* ========================
+       SCROLL REVEAL
+    ======================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* ========================
+       RESPONSIVE
+    ======================== */
+    @media (max-width: 1024px) {
+      .servicii-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-circle { display: none; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .hero-stat-divider { display: none; }
+      .despre-grid { grid-template-columns: 1fr; }
+      .despre-visual { height: 300px; }
+      .servicii-grid { grid-template-columns: 1fr; }
+      .echipa-grid { grid-template-columns: 1fr; }
+      .galerie-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .galerie-item:first-child { grid-row: auto; }
+      .programare-grid { grid-template-columns: 1fr; }
+      .recenzii-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .despre-values { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .galerie-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .hero-actions { flex-direction: column; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ===== DEMO BANNER ===== -->
+<div id="demo-banner">
+  🌐 <strong>Site demo</strong> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs.
+  &nbsp;|&nbsp;
+  <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      Salon Lumière
+      <span>Cluj-Napoca · Beauty & SPA</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#despre">Despre</a></li>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#echipa">Echipă</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#programare" class="nav-cta">Programează-te</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="particles-container">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+  <div class="hero-circle"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Salon de Frumusețe Premium · Cluj-Napoca</div>
+      <h1 class="hero-h1">
+        Frumusețea ta,
+        <em>arta noastră</em>
+      </h1>
+      <p class="hero-desc">
+        Bine ai venit la Salon Lumière — un spațiu dedicat eleganței și rafinamentului,
+        unde fiecare vizită devine o experiență de transformare. Echipa noastră de specialiști
+        te așteaptă cu servicii premium și cele mai noi tendințe din beauty.
+      </p>
+      <div class="hero-actions">
+        <a href="#programare" class="btn-primary">Programare online</a>
+        <a href="#servicii" class="btn-outline">Descoperă serviciile</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">12+</div>
+          <div class="hero-stat-label">Ani de experiență</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num">3.200+</div>
+          <div class="hero-stat-label">Clienți mulțumiți</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div>
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Rată de satisfacție</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESPRE ===== -->
+<section id="despre">
+  <div class="container">
+    <div class="despre-grid">
+      <div class="despre-visual reveal">
+        <div class="despre-photo-main despre-photo">
+          <div class="galerie-label">📷 Interior salon</div>
+        </div>
+        <div class="despre-photo-second">
+          <div class="galerie-label">📷 Atmosferă</div>
+        </div>
+        <div class="despre-badge-years">
+          <strong>2013</strong>
+          <span>Fondați în</span>
+        </div>
+      </div>
+      <div class="despre-text reveal reveal-delay-2">
+        <div class="section-label">Povestea noastră</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Un salon cu suflet, în inima Clujului</h2>
+        <p>
+          Salon Lumière a fost fondat în 2013 cu o misiune clară: să ofere servicii de frumusețe
+          la cel mai înalt standard, într-un mediu de lux accesibil. De-a lungul anilor, am crescut
+          împreună cu comunitatea noastră de clienți fideli, aducând mereu cele mai noi tendințe
+          din industria beauty.
+        </p>
+        <p>
+          Suntem situați în centrul Clujului, pe Calea Turzii, într-un spațiu modern de 180 mp
+          complet renovat, dotat cu produse exclusive Kerastase, Wella Professionals și O.P.I.
+          Credem că fiecare persoană merită să se simtă specială.
+        </p>
+        <div class="despre-values">
+          <div class="despre-value">
+            <div class="despre-value-icon">✨</div>
+            <div class="despre-value-title">Excelență</div>
+            <div class="despre-value-text">Produse premium și tehnici de ultimă generație</div>
+          </div>
+          <div class="despre-value">
+            <div class="despre-value-icon">💛</div>
+            <div class="despre-value-title">Grijă autentică</div>
+            <div class="despre-value-text">Fiecare client este tratat personalizat</div>
+          </div>
+          <div class="despre-value">
+            <div class="despre-value-icon">🌿</div>
+            <div class="despre-value-title">Produse naturale</div>
+            <div class="despre-value-text">Ingrediente organice și eco-friendly</div>
+          </div>
+          <div class="despre-value">
+            <div class="despre-value-icon">🔒</div>
+            <div class="despre-value-title">Siguranță</div>
+            <div class="despre-value-text">Igienă certificată și proceduri testate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICII ===== -->
+<section id="servicii">
+  <div class="container">
+    <div class="servicii-header reveal">
+      <div class="section-label">Ce oferim</div>
+      <div class="gold-line" style="margin:0 auto 24px;"></div>
+      <h2 class="section-title">Servicii de frumusețe premium</h2>
+      <p class="section-subtitle">
+        De la tunsori la tratamente SPA, fiecare serviciu este realizat de specialiști
+        cu experiență, folosind cele mai bune produse din industrie.
+      </p>
+    </div>
+    <div class="servicii-grid">
+      <div class="serviciu-card reveal reveal-delay-1">
+        <span class="serviciu-tag">Popular</span>
+        <span class="serviciu-icon">✂️</span>
+        <div class="serviciu-name">Tuns & Coafat</div>
+        <div class="serviciu-desc">Tunsori moderne și clasice, adaptate formei feței și stilului personal. Include spălat și coafat final.</div>
+        <div class="serviciu-price">65 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 45–60 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-2">
+        <span class="serviciu-tag">Premium</span>
+        <span class="serviciu-icon">🎨</span>
+        <div class="serviciu-name">Vopsit & Balayage</div>
+        <div class="serviciu-desc">Vopsiri globale, balayage, ombre și highlights. Produse Wella Professionals pentru rezultate impecabile.</div>
+        <div class="serviciu-price">220 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 90–150 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-3">
+        <span class="serviciu-icon">💅</span>
+        <div class="serviciu-name">Manichiură & Gel</div>
+        <div class="serviciu-desc">Manichiură clasică, gel color, nail art și tratamente pentru unghii. OPI și CND Shellac.</div>
+        <div class="serviciu-price">95 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 60–90 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-4">
+        <span class="serviciu-icon">🦶</span>
+        <div class="serviciu-name">Pedichiură SPA</div>
+        <div class="serviciu-desc">Pedichiură medicală și estetică, baie relaxantă cu săruri naturale, masaj hidratant al picioarelor.</div>
+        <div class="serviciu-price">110 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 75–90 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-1">
+        <span class="serviciu-tag">Nou</span>
+        <span class="serviciu-icon">🌺</span>
+        <div class="serviciu-name">Tratament Facial</div>
+        <div class="serviciu-desc">Curățare profundă, hidratare intensivă și anti-aging. Protocoale personalizate cu produse Elemis și Vichy.</div>
+        <div class="serviciu-price">180 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 60 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-2">
+        <span class="serviciu-icon">🧖</span>
+        <div class="serviciu-name">Masaj Relaxare</div>
+        <div class="serviciu-desc">Masaj suedez full-body, masaj cu pietre calde sau masaj aromaterapi. Uleiuri esențiale naturale.</div>
+        <div class="serviciu-price">160 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 60–90 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-3">
+        <span class="serviciu-icon">👁️</span>
+        <div class="serviciu-name">Gene & Sprâncene</div>
+        <div class="serviciu-desc">Extensii gene fir cu fir, tint, lifting gene, microblading și laminare sprâncene.</div>
+        <div class="serviciu-price">130 RON <span>/ ședință</span></div>
+        <div class="serviciu-duration">⏱ 60–120 min</div>
+      </div>
+      <div class="serviciu-card reveal reveal-delay-4">
+        <span class="serviciu-icon">🌸</span>
+        <div class="serviciu-name">Epilare Ceară</div>
+        <div class="serviciu-desc">Epilare cu ceară caldă și rece pentru față și corp. Produse hipoalergenice, perfecte pentru tenuri sensibile.</div>
+        <div class="serviciu-price">55 RON <span>/ zonă</span></div>
+        <div class="serviciu-duration">⏱ 20–40 min</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ECHIPA ===== -->
+<section id="echipa">
+  <div class="container">
+    <div class="echipa-header reveal">
+      <div class="section-label">Specialiștii noștri</div>
+      <div class="gold-line" style="margin:0 auto 24px;"></div>
+      <h2 class="section-title">Echipa Lumière</h2>
+      <p class="section-subtitle" style="margin:0 auto;">
+        Oameni pasionați, cu ani de experiență și formare continuă în tendințele internaționale beauty.
+      </p>
+    </div>
+    <div class="echipa-grid">
+      <div class="echipa-card reveal reveal-delay-1">
+        <div class="echipa-avatar-wrap">
+          <div class="echipa-avatar">👩‍🦰</div>
+        </div>
+        <div class="echipa-name">Andreea Moldovan</div>
+        <div class="echipa-role">Fondatoare & Hair Stylist Senior</div>
+        <p class="echipa-bio">
+          Cu peste 14 ani în industrie și formare la Paris și Milano, Andreea este sufletul
+          salonului. Specializată în tehnici de colorare avansată și coafuri de mireasă.
+        </p>
+        <div class="echipa-skills">
+          <span class="echipa-skill">Balayage</span>
+          <span class="echipa-skill">Coafuri mireasă</span>
+          <span class="echipa-skill">Kerastase</span>
+        </div>
+      </div>
+      <div class="echipa-card reveal reveal-delay-2">
+        <div class="echipa-avatar-wrap">
+          <div class="echipa-avatar">👩‍🦱</div>
+        </div>
+        <div class="echipa-name">Diana Popa</div>
+        <div class="echipa-role">Specialist Nail Art & SPA</div>
+        <p class="echipa-bio">
+          Diana transformă manichiura într-o formă de artă. Participantă la concursuri
+          naționale, câștigătoare a premiului „Best Nail Design" Cluj 2022.
+        </p>
+        <div class="echipa-skills">
+          <span class="echipa-skill">Nail Art</span>
+          <span class="echipa-skill">Gel UV</span>
+          <span class="echipa-skill">Pedichiură SPA</span>
+        </div>
+      </div>
+      <div class="echipa-card reveal reveal-delay-3">
+        <div class="echipa-avatar-wrap">
+          <div class="echipa-avatar">👩</div>
+        </div>
+        <div class="echipa-name">Ioana Câmpean</div>
+        <div class="echipa-role">Esteticiană & Specialist Gene</div>
+        <p class="echipa-bio">
+          Specializată în îngrijirea tenului și extensii gene, Ioana combină tehnicile moderne
+          cu o abordare holistică a frumuseții. Certificată CIDESCO.
+        </p>
+        <div class="echipa-skills">
+          <span class="echipa-skill">Extensii gene</span>
+          <span class="echipa-skill">Microneedling</span>
+          <span class="echipa-skill">Tratamente faciale</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALERIE ===== -->
+<section id="galerie">
+  <div class="container">
+    <div class="galerie-header reveal">
+      <div class="section-label">Portofoliu</div>
+      <div class="gold-line" style="margin:0 auto 24px;"></div>
+      <h2 class="section-title">Galeria noastră</h2>
+      <p class="section-subtitle" style="margin:0 auto;">
+        O selecție din lucrările echipei Lumière — fiecare imagine spune o poveste de transformare.
+      </p>
+    </div>
+    <div class="galerie-grid reveal reveal-delay-1">
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Interior salon</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Coafuri</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Nail Art</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Culori & Balayage</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Tratamente SPA</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+      <div class="galerie-item">
+        <div class="galerie-photo">
+          <div class="galerie-label">📷 Echipa noastră</div>
+        </div>
+        <div class="galerie-overlay"><span class="galerie-overlay-icon">✦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROGRAMARE ===== -->
+<section id="programare">
+  <div class="container">
+    <div class="programare-grid">
+      <div class="programare-info reveal">
+        <div class="section-label">Rezervă acum</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Programare rapidă & ușoară</h2>
+        <p>
+          Îți rezervăm cu plăcere o ședință la Salon Lumière. Completează formularul
+          sau sună-ne direct. Confirmăm programarea în maxim 2 ore.
+        </p>
+        <ul class="program-list">
+          <li>
+            <span class="program-day">Luni – Vineri</span>
+            <span class="program-hours">09:00 – 20:00</span>
+          </li>
+          <li>
+            <span class="program-day">Sâmbătă</span>
+            <span class="program-hours">09:00 – 18:00</span>
+          </li>
+          <li>
+            <span class="program-day">Duminică</span>
+            <span class="program-hours">10:00 – 16:00</span>
+          </li>
+        </ul>
+      </div>
+      <div class="programare-form reveal reveal-delay-2">
+        <div class="form-title">✦ Formular de programare</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prenume</label>
+            <input type="text" placeholder="Maria" />
+          </div>
+          <div class="form-group">
+            <label>Nume</label>
+            <input type="text" placeholder="Ionescu" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="+40 7XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label>Serviciu dorit</label>
+          <select>
+            <option value="">— Selectează serviciul —</option>
+            <option>Tuns & Coafat — 65 RON</option>
+            <option>Vopsit & Balayage — 220 RON</option>
+            <option>Manichiură & Gel — 95 RON</option>
+            <option>Pedichiură SPA — 110 RON</option>
+            <option>Tratament Facial — 180 RON</option>
+            <option>Masaj Relaxare — 160 RON</option>
+            <option>Gene & Sprâncene — 130 RON</option>
+            <option>Epilare Ceară — 55 RON</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data preferată</label>
+            <input type="date" />
+          </div>
+          <div class="form-group">
+            <label>Ora preferată</label>
+            <select>
+              <option>09:00</option>
+              <option>10:00</option>
+              <option>11:00</option>
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+              <option>17:00</option>
+              <option>18:00</option>
+              <option>19:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mențiuni speciale</label>
+          <textarea placeholder="Ex: alergii cunoscute, preferințe specifice..."></textarea>
+        </div>
+        <button class="form-submit" type="button">Trimite cererea de programare</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECENZII ===== -->
+<section id="recenzii">
+  <div class="container">
+    <div class="recenzii-header reveal">
+      <div class="section-label">Ce spun clienții</div>
+      <div class="gold-line" style="margin:0 auto 24px;"></div>
+      <h2 class="section-title">Recenzii verificate</h2>
+    </div>
+    <div class="recenzii-grid">
+      <div class="recenzie-card reveal reveal-delay-1">
+        <div class="recenzie-quote">"</div>
+        <div class="recenzie-stars">★★★★★</div>
+        <p class="recenzie-text">
+          Am venit pentru balayage și am ieșit cu o transformare completă! Andreea a înțeles
+          exact ce îmi doream și rezultatul a depășit toate așteptările. Salonul este
+          superb, atmosfera relaxantă, iar personalul extrem de profesionist.
+        </p>
+        <div class="recenzie-author">
+          <div class="recenzie-avatar">👩‍🦰</div>
+          <div>
+            <div class="recenzie-name">Cristina Bălan</div>
+            <div class="recenzie-date">Martie 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="recenzie-card reveal reveal-delay-2">
+        <div class="recenzie-quote">"</div>
+        <div class="recenzie-stars">★★★★★</div>
+        <p class="recenzie-text">
+          Diana este o artistă adevărată la nail art! Am cerut ceva special pentru nunta mea
+          și am primit exact ce visasem. Produsele folosite sunt top, lacul a ținut perfect
+          3 săptămâni. Recomand cu toată încrederea!
+        </p>
+        <div class="recenzie-author">
+          <div class="recenzie-avatar">👰</div>
+          <div>
+            <div class="recenzie-name">Raluca Munteanu</div>
+            <div class="recenzie-date">Februarie 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="recenzie-card reveal reveal-delay-3">
+        <div class="recenzie-quote">"</div>
+        <div class="recenzie-stars">★★★★★</div>
+        <p class="recenzie-text">
+          Masajul de relaxare la Salon Lumière este o experiență de neuitat. Ioana este extrem
+          de profesionistă și atentă la detalii. Locul perfect pentru a scăpa de stresul
+          zilnic. Revin lunar fără nicio ezitare!
+        </p>
+        <div class="recenzie-author">
+          <div class="recenzie-avatar">👩</div>
+          <div>
+            <div class="recenzie-name">Mihaela Pop</div>
+            <div class="recenzie-date">Ianuarie 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Găsește-ne</div>
+        <div class="gold-line"></div>
+        <h2 class="section-title">Contact & Locație</h2>
+        <p>
+          Suntem în inima Clujului, ușor accesibili din orice zonă a orașului.
+          Parcare disponibilă în față.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Adresă</div>
+              <div class="contact-item-value">Calea Turzii nr. 45, Cluj-Napoca<br />Etaj 1, lângă Piața Mihai Viteazul</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="contact-item-label">Telefon</div>
+              <div class="contact-item-value">+40 742 381 094</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">contact@salonlumiere.ro</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏰</div>
+            <div>
+              <div class="contact-item-label">Program</div>
+              <div class="contact-item-value">Luni–Vineri: 09:00–20:00<br />Sâmbătă: 09:00–18:00 | Duminică: 10:00–16:00</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="Facebook">👍</a>
+          <a href="#" class="social-link" title="TikTok">🎵</a>
+          <a href="#" class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="contact-map reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+          width="100%" height="380" style="border:0;border-radius:8px;"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Salon Lumière</div>
+        <p class="footer-brand-desc">
+          Un spațiu de frumusețe și rafinament în inima Clujului. Servicii premium,
+          produse exclusive și o echipă dedicată fericirii tale.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Servicii</div>
+        <ul class="footer-links">
+          <li><a href="#servicii">Tuns & Coafat</a></li>
+          <li><a href="#servicii">Vopsit & Balayage</a></li>
+          <li><a href="#servicii">Manichiură & Gel</a></li>
+          <li><a href="#servicii">Tratamente SPA</a></li>
+          <li><a href="#servicii">Gene & Sprâncene</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Salon</div>
+        <ul class="footer-links">
+          <li><a href="#despre">Despre noi</a></li>
+          <li><a href="#echipa">Echipa</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#recenzii">Recenzii</a></li>
+          <li><a href="#programare">Programare</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">Calea Turzii 45, Cluj</a></li>
+          <li><a href="#">+40 742 381 094</a></li>
+          <li><a href="#">contact@salonlumiere.ro</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Salon Lumière Cluj. Toate drepturile rezervate.</div>
+      <div class="footer-legal">
+        <a href="#">Politica de confidențialitate</a>
+        <a href="#">Termeni și condiții</a>
+        <a href="#">GDPR</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Scroll reveal via IntersectionObserver */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Mobile menu toggle */
+  const hamburger = document.getElementById('hamburger');
+  let mobileMenuOpen = false;
+  hamburger.addEventListener('click', () => {
+    mobileMenuOpen = !mobileMenuOpen;
+    const navLinks = document.querySelector('.nav-links');
+    const navCta = document.querySelector('.nav-cta');
+    if (mobileMenuOpen) {
+      navLinks.style.cssText = `
+        display: flex; flex-direction: column; position: fixed;
+        top: 90px; left: 0; right: 0;
+        background: rgba(26,10,26,0.97); backdrop-filter: blur(16px);
+        padding: 32px 24px; gap: 24px; border-bottom: 1px solid rgba(212,175,55,0.12);
+        z-index: 8999;
+      `;
+    } else {
+      navLinks.removeAttribute('style');
+    }
+  });
+
+  /* Smooth scroll for anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 90;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+        if (mobileMenuOpen) hamburger.click();
+      }
+    });
+  });
+
+  /* Form submission feedback */
+  const formBtn = document.querySelector('.form-submit');
+  if (formBtn) {
+    formBtn.addEventListener('click', () => {
+      formBtn.textContent = '✓ Cerere trimisă! Te contactăm în curând.';
+      formBtn.style.background = 'linear-gradient(135deg, #43e97b, #38f9d7)';
+      setTimeout(() => {
+        formBtn.textContent = 'Trimite cererea de programare';
+        formBtn.style.background = '';
+      }, 4000);
+    });
+  }
+</script>
+
+</body>
+</html>
